@@ -292,7 +292,7 @@ fn runtime<T>(msg: anyhow::Error) -> Result<T, CliError> {
 }
 
 /// Parse argv and run the CLI, returning the process exit code.
-#[must_use]
+#[must_use = "ignoring the exit code may hide CLI failures"]
 pub fn run() -> ExitCode {
     let cli = Cli::parse();
     let result = match cli.command {
